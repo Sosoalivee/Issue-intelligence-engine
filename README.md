@@ -1,32 +1,32 @@
 # Issue Intelligence Engine
 
-A full-stack prototype for finding potentially duplicate software bug reports.
+An NLP-powered bug-report retrieval system that identifies potentially duplicate and semantically similar software issues using a hybrid TF-IDF and sentence-embedding approach.
 
 ## Architecture
 
-- Frontend: HTML, CSS, JavaScript
-- Backend: Flask REST API
-- ML: TF-IDF + cosine similarity
-- Data: GitBugs combined bug-report CSV
+- **Frontend:** HTML, CSS, JavaScript
+- **Backend:** Flask REST API
+- **Machine Learning:** TF-IDF, sentence embeddings, cosine similarity
+- **Dataset:** GitBugs combined bug-report dataset
 
-## 1. Put your dataset in place
+## 1. Dataset Setup
 
-Create this folder and copy your existing combined dataset into it:
+Place the dataset in:
 
 `data/combined_bug_reports.csv`
 
-The CSV must contain these columns:
+The CSV should contain the following columns:
 
 - `Issue id`
 - `Summary`
 - `Description`
 - `Project`
 
-Your existing `/content/combined_bug_reports.csv` from Colab is the file to download and place here.
+The large dataset is excluded from this repository through `.gitignore`. You must provide your own copy locally before running the application.
 
-## 2. Install and run on Windows
+## 2. Installation and Execution
 
-Open PowerShell in this project folder:
+Open PowerShell in the project directory:
 
 ```powershell
 py -m venv venv
@@ -35,7 +35,7 @@ py -m pip install -r requirements.txt
 py app.py
 ```
 
-If PowerShell blocks activation, run:
+If PowerShell blocks activation:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
@@ -44,19 +44,13 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 Open `http://127.0.0.1:5000` in your browser.
 
-The first startup fits the TF-IDF vectorizer on the dataset, so it can take a little time. Keep the terminal open while using the app.
+## 3. API Endpoints
 
-## 3. API
+- `GET /api/status` – Returns engine readiness and dataset statistics.
+- `GET /api/projects` – Returns available project names.
+- `POST /api/search` – Searches for potentially duplicate bug reports.
 
-### `GET /api/status`
-Returns engine readiness and dataset statistics.
-
-### `GET /api/projects`
-Returns project names available for filtering.
-
-### `POST /api/search`
-
-Example JSON:
+Example request:
 
 ```json
 {
@@ -66,28 +60,27 @@ Example JSON:
 }
 ```
 
-Returns up to 10 ranked candidates, with issue ID, project, summary, description and cosine similarity.
+Returns up to 10 ranked candidate reports with their issue IDs, project names, summaries, descriptions, and similarity scores.
 
 ## 4. Evaluation
 
-To run the initial Firefox evaluation, put your parsed official duplicate relationships in:
+Place parsed duplicate relationships in:
 
 `data/duplicate_links.csv`
 
 Required columns: `Project`, `Issue_A`, `Issue_B`.
 
-Then run:
+Run the evaluation:
 
 ```powershell
 py evaluate.py
 ```
 
-The script reports Recall@5, Recall@10 and MRR using pair-based evaluation. Its protocol is intentionally close to the first Colab baseline. It is not a full query-level multi-positive evaluation.
+The evaluation reports Recall@5, Recall@10, and Mean Reciprocal Rank (MRR) using pair-based evaluation.
 
-## Important limitations
+## Limitations
 
-- Similarity is not a calibrated probability and does not prove two reports are duplicates.
-- Unlabelled pairs are not necessarily true negatives.
-- The prototype uses lexical TF-IDF matching; semantic embeddings and reranking are planned improvements.
-- The model is trained locally at app startup and is not persisted as a model file.
-- The UI is a prototype, not a production security-hardened service.
+- Similarity scores are not calibrated probabilities and do not prove that two reports are duplicates.
+- Unlabelled pairs are not necessarily true negative examples.
+- Evaluation uses a pair-based protocol rather than full query-level multi-positive evaluation.
+- The prototype is not a production security-hardened service.
