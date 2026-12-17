@@ -84,3 +84,7 @@ The evaluation reports Recall@5, Recall@10, and Mean Reciprocal Rank (MRR) using
 - Unlabelled pairs are not necessarily true negative examples.
 - Evaluation uses a pair-based protocol rather than full query-level multi-positive evaluation.
 - The prototype is not a production security-hardened service.
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/main
