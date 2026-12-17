@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Issue Intelligence Engine</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">II</div>
+    <div>
+      <div class="brand">Issue Intelligence Engine</div>
+      <div class="tagline">Duplicate bug report discovery</div>
+    </div>
+    <span class="status" id="engineStatus">Checking engine…</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">BUG REPORT INTELLIGENCE</p>
+      <h1>Find related issues<br><span>before solving them twice.</span></h1>
+      <p class="intro-copy">Describe a bug to search existing reports and discover potentially duplicate issues ranked by textual similarity.</p>
+      <div class="stats">
+        <div class="stat"><strong id="reportCount">{{ stats.reports }}</strong><span>Bug reports</span></div>
+        <div class="stat"><strong id="projectCount">{{ stats.projects }}</strong><span>Projects</span></div>
+        <div class="stat"><strong id="featureCount">{{ stats.features }}</strong><span>Text features</span></div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel form-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">NEW ISSUE</p><h2>Describe the bug</h2></div>
+          <span class="step">01 / SEARCH</span>
+        </div>
+        <form id="searchForm">
+          <label for="summary">Bug summary <span>Required</span></label>
+          <input id="summary" name="summary" maxlength="300" placeholder="e.g. Firefox crashes when opening a new tab">
+          <label for="description">Detailed description <span>Optional</span></label>
+          <textarea id="description" name="description" rows="6" placeholder="What happened? What steps reproduce the issue?"></textarea>
+          <label for="project">Limit to project <span>Optional</span></label>
+          <select id="project"><option value="">All projects</option></select>
+          <button id="searchButton" type="submit">Find similar issues <span>→</span></button>
+          <p class="hint">Results are ranked by TF-IDF cosine similarity. A high score indicates similar text, not confirmed duplication.</p>
+        </form>
+      </div>
+
+      <div class="panel results-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">MATCHING ISSUES</p><h2>Ranked results</h2></div>
+          <span class="step" id="resultCount">WAITING</span>
+        </div>
+        <div id="message" class="empty-state">
+          <div class="empty-icon">⌕</div>
+          <h3>Your results will appear here</h3>
+          <p>Enter a bug summary and select “Find similar issues”.</p>
+        </div>
+        <div id="results" class="results-list"></div>
+      </div>
+    </section>
+    <footer>Issue Intelligence Engine <span>·</span> TF-IDF baseline prototype</footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
